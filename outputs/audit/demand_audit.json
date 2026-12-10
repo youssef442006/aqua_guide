@@ -1,0 +1,98 @@
+{
+  "generator": "src/demand_audit.py",
+  "unit_scale_m3_h_per_file_unit": 0.01,
+  "unit_evidence": {
+    "2018": {
+      "raw_sum_mean": 17605.58557952816,
+      "scaled_demand_mean_m3_h": 176.05585579528162,
+      "inflow_minus_leak_mean_m3_h": 176.1726985350076,
+      "scaled_to_balance_ratio": 0.9993367715843736
+    },
+    "2019": {
+      "raw_sum_mean": 17604.29302701674,
+      "scaled_demand_mean_m3_h": 176.04293027016743,
+      "inflow_minus_leak_mean_m3_h": 176.1738222983257,
+      "scaled_to_balance_ratio": 0.999257029072477
+    }
+  },
+  "year_invariance": {
+    "correlation_5min": 0.9999996404362128,
+    "correlation_night_daily": 0.9999999970226143,
+    "verdict": "fixed synthetic profile, not a year-specific AMR signal"
+  },
+  "demand_leak_correlation_daily": {
+    "2018": 0.08302937583255404,
+    "2019": -0.004197539936370399
+  },
+  "water_balance": {
+    "2018": {
+      "full": {
+        "bias_m3_h": 0.11684273972602369,
+        "mae_m3_h": 11.941907903348556,
+        "rmse_m3_h": 15.085380093494459,
+        "annual_pred_m3": 224614.36906666664,
+        "annual_actual_m3": 223590.8266666667,
+        "annual_error_pct": 0.4577747733478634,
+        "corr_balance_leak": 0.7639925376997279,
+        "n_days": 365
+      },
+      "night": {
+        "bias_m3_h": 16.426051864535765,
+        "mae_m3_h": 44.1201053348554,
+        "rmse_m3_h": 50.62843475729962,
+        "annual_pred_m3": 368905.34766666667,
+        "annual_actual_m3": 225013.13333333336,
+        "annual_error_pct": 63.948362569651465,
+        "corr_balance_leak": 0.37186799399441006,
+        "n_days": 365
+      }
+    },
+    "2019": {
+      "full": {
+        "bias_m3_h": 0.13089202815829326,
+        "mae_m3_h": 12.416911194824964,
+        "rmse_m3_h": 15.79371640545513,
+        "annual_pred_m3": 655088.8916666666,
+        "annual_actual_m3": 653942.2775,
+        "annual_error_pct": 0.17533874259515775,
+        "corr_balance_leak": 0.9158967043013174,
+        "n_days": 365
+      },
+      "night": {
+        "bias_m3_h": 4.155682503805172,
+        "mae_m3_h": 38.90691328006088,
+        "rmse_m3_h": 49.702094522325694,
+        "annual_pred_m3": 696164.2920666668,
+        "annual_actual_m3": 659760.5133333333,
+        "annual_error_pct": 5.51772620483291,
+        "corr_balance_leak": 0.6293990151964675,
+        "n_days": 365
+      }
+    }
+  },
+  "storage_term_2018": {
+    "abs_residual_no_storage_m3_h": 45.587750081811265,
+    "abs_residual_with_storage_m3_h": 32.403423022126105,
+    "level_sensor": "T1",
+    "tank_area_m2": 201.06192982974676,
+    "note": "2019_SCADA_Levels.csv is not distributed, so this cannot be applied to the headline year."
+  },
+  "feature_test": {
+    "flow_h2_mae_m3_h": 4.2921,
+    "flow_mae_2019_m3_h": 17.1276,
+    "flow_demand_h2_mae_m3_h": 4.2943,
+    "flow_demand_mae_2019_m3_h": 17.1392,
+    "demand_only_h2_mae_m3_h": 9.3653,
+    "demand_only_annual_error_pct": 69.297,
+    "constant_h2_mae_m3_h": 7.786,
+    "delta_h2_mae_m3_h": 0.002200000000000202,
+    "delta_mae_2019_m3_h": 0.011599999999997834
+  },
+  "decision": "SCADA demands are not used as a loss-model feature and not used as a loss-ratio denominator. The flow-only model stays the deployable headline. The full-day demand balance is reported only as a conditional/oracle upper bound because it uses demand truth and the demand file is nearly identical across years.",
+  "caveats": [
+    "The full-day balance (inflow - demand) is an accounting identity plus flow-sensor noise, not an independent validation of the loss model.",
+    "Night balance is biased high by tank refilling: +4.2 m3/h in 2019 and +16.4 m3/h in 2018 on the daily night mean.",
+    "2019 has no SCADA level file, so the storage term cannot be applied to the headline year.",
+    "2018 and 2019 demand profiles correlate at ~0.9999996, so the file behaves like a fixed simulator pattern rather than independent metering."
+  ]
+}

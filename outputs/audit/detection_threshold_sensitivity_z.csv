@@ -1,0 +1,5 @@
+﻿z_threshold,selected,alarms,recall_24h,recall_7d,precision_7d
+5.0,False,67,0.2632,1.0,0.2836
+6.5,False,58,0.3158,0.8421,0.2759
+8.0,True,46,0.1579,0.7895,0.3261
+10.0,False,36,0.1579,0.5263,0.2778

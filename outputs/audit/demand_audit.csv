@@ -1,0 +1,49 @@
+﻿check,year,metric,value,unit,verdict,source,notes
+unit_calibration,2018,raw_sum_mean,17605.58558,file units,info,2018_SCADA_Demands.csv; 2018_SCADA_Flows.csv; 2018_Leakages.csv,
+unit_calibration,2018,scaled_demand_mean,176.055856,m3/h,validated,2018_SCADA_Demands.csv; 2018_SCADA_Flows.csv; 2018_Leakages.csv,scale = 0.01 m3/h per file unit
+unit_calibration,2018,inflow_minus_leak_mean,176.172699,m3/h,validated,2018_SCADA_Demands.csv; 2018_SCADA_Flows.csv; 2018_Leakages.csv,mean(p227 + p235) - total leakage
+unit_calibration,2018,scaled_to_balance_ratio,0.999337,ratio,validated,2018_SCADA_Demands.csv; 2018_SCADA_Flows.csv; 2018_Leakages.csv,1.0 within 0.1%
+unit_calibration,2019,raw_sum_mean,17604.293027,file units,info,2019_SCADA_Demands.csv; 2019_SCADA_Flows.csv; 2019_Leakages.csv,
+unit_calibration,2019,scaled_demand_mean,176.04293,m3/h,validated,2019_SCADA_Demands.csv; 2019_SCADA_Flows.csv; 2019_Leakages.csv,scale = 0.01 m3/h per file unit
+unit_calibration,2019,inflow_minus_leak_mean,176.173822,m3/h,validated,2019_SCADA_Demands.csv; 2019_SCADA_Flows.csv; 2019_Leakages.csv,mean(p227 + p235) - total leakage
+unit_calibration,2019,scaled_to_balance_ratio,0.999257,ratio,validated,2019_SCADA_Demands.csv; 2019_SCADA_Flows.csv; 2019_Leakages.csv,1.0 within 0.1%
+year_invariance,2018-2019,correlation_5min,1.0,pearson r,fixed-profile,2018/2019_SCADA_Demands.csv,a real year-specific AMR signal would not be this close
+year_invariance,2018-2019,correlation_night_daily,1.0,pearson r,fixed-profile,2018/2019_SCADA_Demands.csv,
+demand_vs_leak,2018,pearson_r_daily,0.083029,pearson r,no-signal,2018_SCADA_Demands.csv; 2018_Leakages.csv,demand is not a leakage predictor on its own
+demand_vs_leak,2019,pearson_r_daily,-0.004198,pearson r,no-signal,2019_SCADA_Demands.csv; 2019_Leakages.csv,demand is not a leakage predictor on its own
+water_balance_full,2018,bias_m3_h,0.116843,m3/h,conditional-oracle,2018_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_full,2018,mae_m3_h,11.941908,m3/h,conditional-oracle,2018_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_full,2018,rmse_m3_h,15.08538,m3/h,conditional-oracle,2018_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_full,2018,annual_pred_m3,224614.369067,m3/year,conditional-oracle,2018_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_full,2018,annual_actual_m3,223590.826667,m3/year,conditional-oracle,2018_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_full,2018,annual_error_pct,0.457775,%,conditional-oracle,2018_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_full,2018,corr_balance_leak,0.763993,pearson r,conditional-oracle,2018_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_night,2018,bias_m3_h,16.426052,m3/h,biased,2018_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+water_balance_night,2018,mae_m3_h,44.120105,m3/h,biased,2018_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+water_balance_night,2018,rmse_m3_h,50.628435,m3/h,biased,2018_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+water_balance_night,2018,annual_pred_m3,368905.347667,m3/year,biased,2018_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+water_balance_night,2018,annual_actual_m3,225013.133333,m3/year,biased,2018_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+water_balance_night,2018,annual_error_pct,63.948363,%,biased,2018_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+water_balance_night,2018,corr_balance_leak,0.371868,pearson r,biased,2018_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+water_balance_full,2019,bias_m3_h,0.130892,m3/h,conditional-oracle,2019_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_full,2019,mae_m3_h,12.416911,m3/h,conditional-oracle,2019_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_full,2019,rmse_m3_h,15.793716,m3/h,conditional-oracle,2019_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_full,2019,annual_pred_m3,655088.891667,m3/year,conditional-oracle,2019_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_full,2019,annual_actual_m3,653942.2775,m3/year,conditional-oracle,2019_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_full,2019,annual_error_pct,0.175339,%,conditional-oracle,2019_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_full,2019,corr_balance_leak,0.915897,pearson r,conditional-oracle,2019_SCADA_Flows.csv + Demands + Leakages,storage change cancels over a full day; uses demand truth
+water_balance_night,2019,bias_m3_h,4.155683,m3/h,biased,2019_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+water_balance_night,2019,mae_m3_h,38.906913,m3/h,biased,2019_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+water_balance_night,2019,rmse_m3_h,49.702095,m3/h,biased,2019_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+water_balance_night,2019,annual_pred_m3,696164.292067,m3/year,biased,2019_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+water_balance_night,2019,annual_actual_m3,659760.513333,m3/year,biased,2019_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+water_balance_night,2019,annual_error_pct,5.517726,%,biased,2019_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+water_balance_night,2019,corr_balance_leak,0.629399,pearson r,biased,2019_SCADA_Flows.csv + Demands + Leakages,"tank refills at night, so inflow-demand overstates leakage"
+storage_term,2018,abs_residual_no_storage,45.58775,m3/h,mechanism-check,2018_SCADA_Levels.csv,5-minute |inflow - demand - leak|
+storage_term,2018,abs_residual_with_storage,32.403423,m3/h,mechanism-check,2018_SCADA_Levels.csv,T1 dV/dt included; 1-hour smoothed level
+storage_term,2019,levels_available,0.0,boolean,unavailable,BattLeDIM-master,no 2019_SCADA_Levels.csv in the distribution; night balance cannot be corrected for the headline year
+feature_test,2019,flow_h2_mae,4.2921,m3/h,reference,outputs/audit/demand_candidates.csv,
+feature_test,2019,flow_plus_demand_h2_mae,4.2943,m3/h,no-gain,outputs/audit/demand_candidates.csv,delta +0.0022 m3/h
+feature_test,2019,flow_mae_2019,17.1276,m3/h,reference,outputs/audit/demand_candidates.csv,
+feature_test,2019,flow_plus_demand_mae_2019,17.1392,m3/h,no-gain,outputs/audit/demand_candidates.csv,delta +0.0116 m3/h
+feature_test,2019,demand_only_h2_mae,9.3653,m3/h,fails,outputs/audit/demand_candidates.csv,constant baseline is 7.79 m3/h; demand-only annual error 69.30%

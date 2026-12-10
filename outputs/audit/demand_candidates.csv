@@ -1,0 +1,7 @@
+﻿model,features,uses_demand,n_features,h2_mae_m3_h,mae_2019_m3_h,bias_2019_m3_h,annual_pred_m3,annual_error_pct,solver_iterations,note
+flow,p227 + p235 + PUMP_1,False,3,4.2921,17.1276,-14.8131,529997.7,18.9534,29,no demand input; deployable
+demand_only,demand_sum_night,True,1,9.3653,52.3951,-52.3951,200779.7,69.297,27,needs complete AMR demand; not used as headline
+flow+demand,p227 + p235 + PUMP_1 + demand_sum_night,True,4,4.2943,17.1392,-14.8414,529749.5,18.9914,53,needs complete AMR demand; not used as headline
+flow+pressure_mean,p227 + p235 + PUMP_1 + pressure_mean,False,4,4.4081,17.1066,-14.7897,530203.0,18.922,30,no demand input; deployable
+flow+pressure_mean+demand,p227 + p235 + PUMP_1 + pressure_mean + demand_sum_night,True,5,4.4038,17.1272,-14.8283,529864.6,18.9738,47,needs complete AMR demand; not used as headline
+constant_2018_mean,constant,False,1,7.786,49.7677,-49.6287,225013.1,65.5913,0,reference baseline

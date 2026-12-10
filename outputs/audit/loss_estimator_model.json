@@ -1,0 +1,41 @@
+{
+  "generator": "src/loss_estimator.py",
+  "protocol": "features frozen on 2018 H2 MAE; single 2019 evaluation; 2019 labels not used for fit or selection",
+  "night_window_hours": [
+    1,
+    4
+  ],
+  "selection_metric": "2018 H1 -> H2 daily night-window MAE (physical models only)",
+  "selection_rule": "lowest H2 MAE among flow / flow+pressure_mean; calendar features excluded",
+  "protocol_amendment": true,
+  "selected_model": "flow",
+  "features": [
+    "p227",
+    "p235",
+    "PUMP_1"
+  ],
+  "coefficients": [
+    0.6643631815169168,
+    1.0621795155442393,
+    -0.9143132000815352
+  ],
+  "intercept": 10.69202627738457,
+  "solver_iterations": 29,
+  "annual_actual_m3": 653942.3,
+  "annual_pred_m3": 529997.7,
+  "annual_error_pct": 18.9534,
+  "seasonal_experiment": {
+    "model": "flow+season",
+    "h2_mae_m3_h": 3.5456,
+    "mae_2019_m3_h": 13.2317,
+    "annual_error_pct": 10.7344,
+    "rejected": true,
+    "reason": "non-seasonal 500-day/730-day cycles match or beat the 365-day terms on 2019 (cycle500 annual error 9.41% vs 10.73%), so the gain is a calendar/leak-age proxy, not seasonality"
+  },
+  "caveats": [
+    "Annual volume assumes the night leak rate is representative of the whole day.",
+    "2019 remains a hold-out; single-shot status is unverified.",
+    "Calendar features are rejected as non-physical; see loss_estimator_placebo.csv.",
+    "The flow-only model has a known negative bias on 2019; it under-predicts leakage."
+  ]
+}

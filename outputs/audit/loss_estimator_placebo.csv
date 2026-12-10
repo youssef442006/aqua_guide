@@ -1,0 +1,9 @@
+﻿model,kind,h2_mae_m3_h,h2_bias_m3_h,bias_2019_m3_h,mae_2019_m3_h,annual_pred_m3,annual_error_pct
+flow,flow,4.2921,1.3591,-14.8131,17.1276,529997.7,18.9534
+flow+cycle180,flow+calendar,6.1174,3.382,-12.8429,15.8658,547256.9,16.3142
+flow+cycle250,flow+calendar,7.4216,4.6243,-14.4259,16.7984,533389.2,18.4348
+flow+cycle365,flow+calendar,3.5456,-1.0772,-8.6775,13.2317,583745.6,10.7344
+flow+cycle500,flow+calendar,9.1583,-9.1223,-7.6924,12.8226,592375.5,9.4147
+flow+cycle730,flow+calendar,15.8519,-15.8456,-7.7607,12.9776,591776.7,9.5063
+season_only,season_only,25.5839,-25.4512,-53.3776,53.3776,192172.8,70.6132
+constant_2018_mean,constant,7.786,-1.4933,-49.6287,49.7677,225013.1,65.5913

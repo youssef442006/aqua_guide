@@ -1,0 +1,53 @@
+﻿pipe,type,startTime,alarmTime,delay_h,detector,calibration
+p523,abrupt,2019-01-15 23:00:00,2019-01-16 14:50:00,15.833333333333334,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p827,abrupt,2019-01-24 18:30:00,2019-01-24 19:15:00,0.75,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p280,abrupt,2019-02-10 13:05:00,2019-02-17 07:35:00,162.5,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p653,incipient,2019-03-03 13:10:00,2019-03-09 22:20:00,153.16666666666666,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p514,abrupt,2019-04-02 20:40:00,2019-04-06 07:25:00,82.75,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p331,abrupt,2019-04-20 10:10:00,2019-04-26 08:50:00,142.66666666666666,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p193,incipient,2019-05-19 10:40:00,2019-05-24 07:45:00,117.08333333333333,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p277,incipient,2019-05-30 21:55:00,2019-05-31 07:50:00,9.916666666666666,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p142,abrupt,2019-06-12 19:55:00,2019-06-13 12:50:00,16.916666666666668,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p680,abrupt,2019-07-10 08:45:00,2019-07-12 07:10:00,46.416666666666664,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p586,incipient,2019-07-26 14:40:00,2019-07-27 07:55:00,17.25,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p721,incipient,2019-08-02 03:00:00,2019-08-02 05:15:00,2.25,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p800,incipient,2019-08-16 14:00:00,2019-08-18 08:00:00,42.0,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p123,incipient,2019-09-13 20:05:00,2019-09-16 09:10:00,61.083333333333336,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p455,incipient,2019-10-03 14:00:00,2019-10-07 07:35:00,89.58333333333333,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p762,incipient,2019-10-09 10:15:00,2019-10-13 04:40:00,90.41666666666667,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p426,abrupt,2019-10-25 13:25:00,2019-10-30 03:10:00,109.75,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p879,incipient,2019-11-20 11:55:00,2019-11-21 08:10:00,20.25,Dual-Channel,2018-supervised calibration (2018 H2 real leak labels)
+p827,abrupt,2019-01-24 18:30:00,2019-01-24 23:35:00,5.083333333333333,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p280,abrupt,2019-02-10 13:05:00,2019-02-11 23:30:00,34.416666666666664,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p514,abrupt,2019-04-02 20:40:00,2019-04-05 12:45:00,64.08333333333333,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p331,abrupt,2019-04-20 10:10:00,2019-04-23 13:45:00,75.58333333333333,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p193,incipient,2019-05-19 10:40:00,2019-05-22 01:35:00,62.916666666666664,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p277,incipient,2019-05-30 21:55:00,2019-06-05 02:50:00,124.91666666666667,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p142,abrupt,2019-06-12 19:55:00,2019-06-16 08:25:00,84.5,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p680,abrupt,2019-07-10 08:45:00,2019-07-12 13:05:00,52.333333333333336,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p586,incipient,2019-07-26 14:40:00,2019-07-28 07:00:00,40.333333333333336,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p721,incipient,2019-08-02 03:00:00,2019-08-02 07:05:00,4.083333333333333,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p123,incipient,2019-09-13 20:05:00,2019-09-14 06:15:00,10.166666666666666,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p455,incipient,2019-10-03 14:00:00,2019-10-06 04:25:00,62.416666666666664,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p762,incipient,2019-10-09 10:15:00,2019-10-13 06:45:00,92.5,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p426,abrupt,2019-10-25 13:25:00,2019-10-30 05:05:00,111.66666666666667,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p879,incipient,2019-11-20 11:55:00,2019-11-22 05:30:00,41.583333333333336,Z-only (Z>8.0),2018-supervised calibration (2018 H2 real leak labels)
+p523,abrupt,,,18.58,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p827,abrupt,,,0.0,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p280,abrupt,,,11.42,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p653,incipient,,,17.33,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p710,abrupt,,,16.08,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p514,abrupt,,,3.58,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p331,abrupt,,,4.83,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p193,incipient,,,0.0,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p277,incipient,,,8.58,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p142,abrupt,,,12.0,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p680,abrupt,,,2.5,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p586,incipient,,,0.0,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p721,incipient,,,8.58,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p800,incipient,,,0.0,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p123,incipient,,,0.0,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p455,incipient,,,0.0,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p762,incipient,,,1.83,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p426,abrupt,,,0.0,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded
+p879,incipient,,,0.92,"MultiScaleSTGCN_V2 (artifact, provenance gap)",artifact; generator/calibration provenance not recorded

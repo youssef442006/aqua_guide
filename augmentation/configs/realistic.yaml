@@ -1,0 +1,152 @@
+# Realistic configuration: applies the 11 fixes requested for the synthetic dataset.
+#
+#   Time dynamics ........ 30-day records (720 h) instead of 7 days
+#   Leak growth .......... gradual leaks grow over 2-45 days (real incipient: up to ~90 d)
+#   Flow calibration ..... demand regimes recentred on the real SCADA clean-week level (0.88)
+#   Measurement noise .... AR(1) additive noise (per sensor family)
+#   Quantisation ......... 0.01 resolution (pressure m / flow m3/h / level m)
+#   Sensor dropout ....... random contiguous missing-data episodes + masks/
+#   Label alignment ...... detection-aligned labels (rate threshold + confirmation + grace)
+#   Scenario diversity ... 300 scenarios (raise to 1000 for a full deep-learning run)
+#   Pipe coverage ........ stratified coverage-aware leak-pipe selection
+#   Multi-leak realism ... coexisting long-lived leaks (overlap probability 0.70)
+#   Hydraulics ........... yearly seasonal envelope + week-to-week drift + random start date
+#
+# Run:
+#   python scripts/03_generate_scenarios.py --config configs/realistic.yaml
+#   python scripts/04_audit_dataset.py      --config configs/realistic.yaml
+#
+# Runtime scales roughly linearly with n_scenarios * record_hours.  Start with
+# --limit 10 --output-dir outputs/realistic_smoke to sanity-check, then launch the full run.
+
+paths:
+  battledim_dir: data/raw/BattLeDIM
+  output_dir: outputs/realistic
+  log_dir: logs
+
+run:
+  run_name: realistic
+  master_seed: 20261201
+  n_scenarios: 300              # 300 is the minimum for a robust model; 1000 recommended
+  n_workers: 4
+  reference_start: "2018-01-01 00:00"
+  reference_start_mode: random_year   # sample a Monday across 2018 -> seasonal diversity
+  year: 2018
+  warmup_hours: 24
+  record_hours: 720             # 30 days (multi-week leak dynamics)
+  report_step_s: 300
+
+hydraulics:
+  accuracy: 0.00001
+  trials: 500
+
+scenario_mix:
+  normal: 0.20
+  single_leak: 0.40
+  multi_leak: 0.40
+  multi_leak_count: {min: 2, max: 5}
+
+leaks:
+  diameter_m: {min: 0.006, max: 0.025, log_uniform: true}
+  discharge_coeff: {min: 0.60, max: 0.90}
+  split_fraction: 0.5
+  types: {abrupt: 0.50, gradual: 0.50}
+  onset_hours: {min: 12, max: 480}                    # anywhere in the 30-day window
+  gradual_growth_hours: {min: 48, max: 1080, log_uniform: true}   # 2-45 days, log-uniform
+  gradual_shape: quadratic_area                        # area ~ (t/T)^2 (diameter grows linearly)
+  persistent_probability: 0.55
+  min_duration_hours: 12
+  min_post_repair_hours: 12
+  duration_buckets:                                    # capped to fit the remaining window
+    short:  {prob: 0.15, min: 24,  max: 96}
+    medium: {prob: 0.30, min: 96,  max: 336}
+    long:   {prob: 0.55, min: 336, max: 720}
+  area_c_first_leak_prob: 0.12
+  min_separation_hops: 3
+  multi_leak_overlap_probability: 0.70                 # force genuine coexistence
+  multi_leak_overlap_spread_hours: 72
+  multi_leak_overlap_persistent_probability: 0.75
+  coverage_mode: stratified                            # walk the candidate set instead of sampling with replacement
+  coverage_stride: 7
+
+calibration:
+  # 0.88 = best global demand scale measured against the real 2018 clean week
+  # (pressure MAE ~0.12 m, flow MAE ~7 m3/h).  A residual flow_scale can be fitted
+  # per sensor on real clean weeks; 1.0 keeps the hydraulics self-consistent.
+  demand_scale: 0.88
+  flow_scale: 1.0
+  flow_offset_m3h: 0.0
+  pressure_offset_m: 0.0
+
+scada:
+  enabled: true
+  seed_offset: 12345
+  quantization: 0.01
+  pressure:
+    noise_std: 0.020            # m
+    noise_phi: 0.90             # one-step autocorrelation
+    quantization: 0.01
+    dropout_rate: 0.010         # ~1 % of samples missing
+    dropout_min_steps: 1
+    dropout_max_steps: 24       # up to 2 h outages
+  flow:
+    noise_std: 0.15             # m3/h
+    noise_phi: 0.90
+    quantization: 0.01
+    dropout_rate: 0.010
+    dropout_min_steps: 1
+    dropout_max_steps: 12
+  level:
+    noise_std: 0.004            # m
+    noise_phi: 0.95
+    quantization: 0.01
+    dropout_rate: 0.005
+    dropout_min_steps: 1
+    dropout_max_steps: 12
+
+labels:
+  enabled: true
+  leak_rate_threshold_m3h: 0.5  # positive only above this rate
+  confirm_steps: 3              # must exceed the threshold for 3 consecutive samples (15 min)
+  grace_hours: 0.0              # extra detection lag if you want to match the real ~22 h median
+
+exclusions:
+  reserve_real_leak_pipes: true
+  extra_excluded_pipes: []
+  min_pipe_length_m: 5.0
+
+operating_conditions:
+  regimes:
+    winter_low:       {prob: 0.25, demand_scale: {min: 0.82, max: 0.94}, pattern_amplitude_scale: {min: 0.85, max: 1.05}}
+    shoulder_nominal: {prob: 0.30, demand_scale: {min: 0.94, max: 1.08}, pattern_amplitude_scale: {min: 0.92, max: 1.12}}
+    summer_high:      {prob: 0.25, demand_scale: {min: 1.08, max: 1.22}, pattern_amplitude_scale: {min: 1.00, max: 1.22}}
+    peak_stress:      {prob: 0.20, demand_scale: {min: 1.20, max: 1.34}, pattern_amplitude_scale: {min: 1.05, max: 1.30}}
+  commercial_demand_scale: {min: 0.80, max: 1.25}
+  roughness_scale: {min: 0.93, max: 1.07}
+  node_demand_sigma: 0.12
+  pattern_noise_sigma: 0.06
+  pattern_noise_corr_steps: 24
+  pattern_shift_steps: {min: -24, max: 24}
+  reservoir_head_offset_m: {min: -2.0, max: 2.0}
+  tank_init_level_m: {min: 2.5, max: 3.8}
+  seasonality:
+    enabled: true
+    amplitude: 0.12             # yearly demand swing (+/-12 %)
+    period_days: 365.25
+    peak_doy: 196               # mid-July
+    week_to_week_sigma: 0.05    # smooth weather/demand drift
+    corr_hours: 120
+
+splits:
+  ratios: {train: 0.70, val: 0.15, test: 0.15}
+  seed: 20261202
+
+validation:
+  paired_baseline: true
+  min_junction_pressure_m: 5.0
+  max_junction_pressure_m: 120.0
+  max_mass_balance_rel_err: 0.005
+  max_leak_fraction_of_demand: 0.70
+  leak_flow_rel_tol: 0.01
+  tank_level_bounds_m: [0.0, 4.0]
+  check_every_steps: 12

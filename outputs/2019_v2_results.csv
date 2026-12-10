@@ -1,0 +1,20 @@
+pipe,type,detected,pred_top1,ml_coord_err_m,best_top5_m
+p523,abrupt,YES (+18.58h),p115,291.1,255.0
+p827,abrupt,YES (+0.00h),p142,1454.6,1527.9
+p280,abrupt,YES (+11.42h),p693,1542.5,1540.3
+p653,incipient,YES (+17.33h),p374,717.6,726.6
+p710,abrupt,YES (+16.08h),p433,533.5,450.9
+p514,abrupt,YES (+3.58h),p226,76.0,61.1
+p331,abrupt,YES (+4.83h),p231,341.2,309.5
+p193,incipient,YES (+0.00h),p732,818.6,763.5
+p277,incipient,YES (+8.58h),p792,2000.5,1945.6
+p142,abrupt,YES (+12.00h),p403,366.2,353.8
+p680,abrupt,YES (+2.50h),p427,561.8,524.4
+p586,incipient,YES (+0.00h),p231,586.7,482.3
+p721,incipient,YES (+8.58h),p757,457.2,397.4
+p800,incipient,YES (+0.00h),p428,1210.0,1133.8
+p123,incipient,YES (+0.00h),p91,272.0,253.7
+p455,incipient,YES (+0.00h),p532,832.9,676.8
+p762,incipient,YES (+1.83h),p142,907.3,926.3
+p426,abrupt,YES (+0.00h),p2,413.7,378.2
+p879,incipient,YES (+0.92h),p142,1604.5,1625.0

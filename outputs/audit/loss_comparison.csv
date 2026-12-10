@@ -1,0 +1,6 @@
+﻿model,source,annual_actual_m3,annual_pred_m3,annual_error_pct,bias_m3_h,mae_m3_h,model_selection
+Legacy saved artifact (superseded),outputs/2019_leak_volume_estimation.csv,653942.3,435928.6,33.3384,-24.8874,25.4657,none recorded
+Night-flow Huber (flow-only reproduction),outputs/audit/loss_estimator_candidates.csv,653942.3,529997.7,18.9534,-14.8131,17.1276,documented original method; refit on 2018
+"Night-flow Huber (flow-only, HEADLINE)",outputs/audit/loss_estimator_2019.csv,653942.3,529997.7,18.9534,-14.8131,17.1276,lowest 2018 H2 daily MAE among physical models; calendar features excluded (disclosed amendment)
+"Night-flow Huber (flow+season, REJECTED)",outputs/audit/loss_estimator_candidates.csv,653942.3,583745.6,10.7344,-8.6775,13.2317,best H2 MAE but rejected: non-seasonal 500/730-day cycles match or beat it (calendar/leak-age artifact)
+"Demand mass balance (full-day, CONDITIONAL/ORACLE)",outputs/audit/demand_balance_daily.csv,653942.3,655088.9,0.1753,0.1309,12.4169,"accounting identity using demand truth; reported only as a conditional/oracle upper bound, not deployable as an independent model"

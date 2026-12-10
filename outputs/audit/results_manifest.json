@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "project": "AquaGuard AI",
+  "generated_at": "2026-12-09T17:50:32+02:00",
+  "generator": "src/results_audit.py",
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3"
+  },
+  "protocol": {
+    "calibration": "2018-supervised calibration (2018 H2 real leak labels)",
+    "test": "2019 hold-out (single-shot status unverified; 19 real leaks)",
+    "n_test_leaks": 19,
+    "n_test_abrupt": 9,
+    "n_test_incipient": 10,
+    "candidate_pipes": 905,
+    "sensors": 33,
+    "blind_test_status": "UNVERIFIED: no timestamped single-shot log; valid only if the model was not revised after 2019 results were seen",
+    "inflow_definition": "network inflow = mean of (p227 + p235) in 2019_SCADA_Flows.csv (m3/h) x 8760; the 82-column SCADA demands file is smart-meter demand, not inflow, and is not a valid loss denominator",
+    "annual_inflow_m3": 2197225.0
+  },
+  "key_results": {
+    "dual_channel": {
+      "alarms_6h": 57,
+      "alarms_24h": 57,
+      "alarms_7d": 57,
+      "recall_6h": 0.10526315789473684,
+      "recall_24h": 0.3684210526315789,
+      "recall_7d": 0.9473684210526315,
+      "precision_24h": 0.12280701754385964,
+      "precision_7d": 0.3157894736842105,
+      "median_delay_h": 53.75,
+      "delay_iqr_h": [
+        17.0,
+        104.91666666666667
+      ],
+      "delay_p90_h": 145.81666666666666,
+      "delay_max_h": 162.5
+    },
+    "z_only": {
+      "threshold": 8.0
+    },
+    "threshold_sensitivity": {
+      "selected_dual": {
+        "z_fast": 6.5,
+        "z_slow": 8.5
+      },
+      "dual_recall_6h_range": [
+        0.0526,
+        0.2105
+      ],
+      "dual_recall_24h_range": [
+        0.1579,
+        0.4737
+      ],
+      "dual_recall_7d_range": [
+        0.7895,
+        1.0
+      ],
+      "note": "Ranges are across the 9 threshold pairs that were candidates during 2018 H2 calibration; they are not confidence intervals."
+    },
+    "operating_modes": [
+      {
+        "cooldown_h": 6,
+        "role": "",
+        "alarms": 307,
+        "recall_6h": 0.3158,
+        "recall_24h": 0.6842,
+        "recall_7d": 0.9474,
+        "precision_7d": 0.0586,
+        "median_delay_h": 14.79,
+        "p90_delay_h": 53.27,
+        "random_recall_24h_mean": 0.6007,
+        "excess_recall_24h": 0.0835,
+        "random_p_value_24h": 0.3056
+      },
+      {
+        "cooldown_h": 12,
+        "role": "",
+        "alarms": 230,
+        "recall_6h": 0.3158,
+        "recall_24h": 0.6842,
+        "recall_7d": 0.9474,
+        "precision_7d": 0.0783,
+        "median_delay_h": 14.79,
+        "p90_delay_h": 53.27,
+        "random_recall_24h_mean": 0.4977,
+        "excess_recall_24h": 0.1865,
+        "random_p_value_24h": 0.0897
+      },
+      {
+        "cooldown_h": 24,
+        "role": "fast-response candidate",
+        "alarms": 179,
+        "recall_6h": 0.2632,
+        "recall_24h": 0.6316,
+        "recall_7d": 0.9474,
+        "precision_7d": 0.1006,
+        "median_delay_h": 16.38,
+        "p90_delay_h": 53.27,
+        "random_recall_24h_mean": 0.417,
+        "excess_recall_24h": 0.2146,
+        "random_p_value_24h": 0.0233
+      },
+      {
+        "cooldown_h": 48,
+        "role": "",
+        "alarms": 117,
+        "recall_6h": 0.1579,
+        "recall_24h": 0.4737,
+        "recall_7d": 0.9474,
+        "precision_7d": 0.1538,
+        "median_delay_h": 25.5,
+        "p90_delay_h": 53.27,
+        "random_recall_24h_mean": 0.2988,
+        "excess_recall_24h": 0.1749,
+        "random_p_value_24h": 0.0199
+      },
+      {
+        "cooldown_h": 72,
+        "role": "",
+        "alarms": 84,
+        "recall_6h": 0.1053,
+        "recall_24h": 0.4211,
+        "recall_7d": 0.9474,
+        "precision_7d": 0.2143,
+        "median_delay_h": 31.46,
+        "p90_delay_h": 66.31,
+        "random_recall_24h_mean": 0.2249,
+        "excess_recall_24h": 0.1962,
+        "random_p_value_24h": 0.0133
+      },
+      {
+        "cooldown_h": 120,
+        "role": "baseline (project default)",
+        "alarms": 57,
+        "recall_6h": 0.1053,
+        "recall_24h": 0.3684,
+        "recall_7d": 0.9474,
+        "precision_7d": 0.3158,
+        "median_delay_h": 53.75,
+        "p90_delay_h": 145.82,
+        "random_recall_24h_mean": 0.1581,
+        "excess_recall_24h": 0.2103,
+        "random_p_value_24h": 0.0166
+      },
+      {
+        "cooldown_h": 168,
+        "role": "",
+        "alarms": 45,
+        "recall_6h": 0.1579,
+        "recall_24h": 0.3158,
+        "recall_7d": 1.0,
+        "precision_7d": 0.4222,
+        "median_delay_h": 52.92,
+        "p90_delay_h": 154.55,
+        "random_recall_24h_mean": 0.1267,
+        "excess_recall_24h": 0.1891,
+        "random_p_value_24h": 0.0066
+      }
+    ],
+    "random_baseline_note": "Uniformly random alarms with the same count as each operating mode, 300 trials, seed 42. Most of the recall gain from shorter cooldowns is the extra alarm count: excess over random is ~19-21 pp and only marginally significant at 24h.",
+    "fast_mode": {
+      "cooldown_h": 24,
+      "alarms": 179,
+      "recall_6h": 0.2632,
+      "recall_24h": 0.6316,
+      "recall_7d": 0.9474,
+      "precision_7d": 0.1006,
+      "median_delay_h": 16.38,
+      "random_recall_24h_mean": 0.417,
+      "excess_recall_24h": 0.2146,
+      "random_p_value_24h": 0.0233,
+      "precision_cost_vs_baseline": [
+        0.3158,
+        0.1006
+      ],
+      "note": "Cooldown is a post-processing policy, not a fitted parameter. 2018 H2 has only two new leaks (both detected >24h at every cooldown), so no 2018 label can select a cooldown; the full Pareto front is reported instead of a tuned single point. Much of the fast-mode recall gain is explained by raising ~3x more alarms; compare against random_recall_24h_mean."
+    },
+    "localization": {
+      "Unified ensemble @6h": {
+        "median_error_m": 396.8,
+        "median_ci95_m": [
+          215.3,
+          835.1
+        ],
+        "mean_error_m": 598.67,
+        "p90_error_m": 1400.32,
+        "max_error_m": 1688.1
+      },
+      "MultiScaleSTGCN_V2 @6h": {
+        "median_error_m": 523.65,
+        "median_ci95_m": [
+          372.44,
+          934.23
+        ],
+        "mean_error_m": 799.31,
+        "p90_error_m": 1781.79,
+        "max_error_m": 1877.0
+      },
+      "MultiScaleSTGCN_V2 @24h": {
+        "median_error_m": 590.53,
+        "median_ci95_m": [
+          302.52,
+          1236.73
+        ],
+        "mean_error_m": 761.19,
+        "p90_error_m": 1489.06,
+        "max_error_m": 1763.14
+      },
+      "Legacy V2 Top-1": {
+        "median_error_m": 586.7,
+        "median_ci95_m": [
+          413.7,
+          907.3
+        ],
+        "mean_error_m": 788.84,
+        "p90_error_m": 1554.9,
+        "max_error_m": 2000.5
+      },
+      "Legacy V2 Best-Top5": {
+        "median_error_m": 524.4,
+        "median_ci95_m": [
+          378.2,
+          926.3
+        ],
+        "mean_error_m": 754.32,
+        "p90_error_m": 1557.24,
+        "max_error_m": 1945.6
+      }
+    },
+    "loss": {
+      "model": "Night-flow Huber (flow)",
+      "selected_model": "flow",
+      "features": "p227 + p235 + PUMP_1",
+      "protocol": "features frozen on 2018 H2 MAE; single 2019 evaluation; 2019 labels not used for fit or selection",
+      "h2_mae_m3_h": 4.2921,
+      "cv_min6m_mae_m3_h": 3.6025,
+      "annual_actual_m3": 653942.3,
+      "annual_pred_m3": 529997.7,
+      "annual_error_pct": 18.9534,
+      "bias_m3_h": -14.813,
+      "bias_ci95_m3_h": [
+        -16.254,
+        -13.454
+      ],
+      "mae_m3_h": 17.128,
+      "mae_ci95_m3_h": [
+        16.068,
+        18.233
+      ],
+      "actual_loss_ratio_pct": 29.7622,
+      "pred_loss_ratio_pct": 24.1212,
+      "annual_inflow_m3": 2197225.0,
+      "inflow_definition": "mean(p227 + p235) x 8760 (m3/year)",
+      "protocol_amendment": true,
+      "seasonal_rejected": true,
+      "source_artifact": "outputs/audit/loss_estimator_2019.csv"
+    },
+    "loss_seasonal_experiment": {
+      "model": "Night-flow Huber (flow+season, REJECTED)",
+      "annual_pred_m3": 583745.6,
+      "annual_error_pct": 10.7344,
+      "mae_m3_h": 13.2317,
+      "h2_mae_m3_h": 3.5456,
+      "rejected": true,
+      "reason": "non-seasonal 500-day/730-day cycles match or beat the 365-day terms on 2019, so the gain is a calendar/leak-age proxy, not seasonality; the seasonal CV is ~2x worse than flow-only",
+      "source_artifact": "outputs/audit/loss_estimator_placebo.csv"
+    },
+    "loss_placebo": [
+      {
+        "model": "flow",
+        "h2_mae_m3_h": 4.2921,
+        "mae_2019_m3_h": 17.1276,
+        "annual_error_pct": 18.9534
+      },
+      {
+        "model": "flow+cycle180",
+        "h2_mae_m3_h": 6.1174,
+        "mae_2019_m3_h": 15.8658,
+        "annual_error_pct": 16.3142
+      },
+      {
+        "model": "flow+cycle250",
+        "h2_mae_m3_h": 7.4216,
+        "mae_2019_m3_h": 16.7984,
+        "annual_error_pct": 18.4348
+      },
+      {
+        "model": "flow+cycle365",
+        "h2_mae_m3_h": 3.5456,
+        "mae_2019_m3_h": 13.2317,
+        "annual_error_pct": 10.7344
+      },
+      {
+        "model": "flow+cycle500",
+        "h2_mae_m3_h": 9.1583,
+        "mae_2019_m3_h": 12.8226,
+        "annual_error_pct": 9.4147
+      },
+      {
+        "model": "flow+cycle730",
+        "h2_mae_m3_h": 15.8519,
+        "mae_2019_m3_h": 12.9776,
+        "annual_error_pct": 9.5063
+      },
+      {
+        "model": "season_only",
+        "h2_mae_m3_h": 25.5839,
+        "mae_2019_m3_h": 53.3776,
+        "annual_error_pct": 70.6132
+      },
+      {
+        "model": "constant_2018_mean",
+        "h2_mae_m3_h": 7.786,
+        "mae_2019_m3_h": 49.7677,
+        "annual_error_pct": 65.5913
+      }
+    ],
+    "loss_legacy": {
+      "model": "Legacy saved artifact (superseded)",
+      "annual_pred_m3": 435928.6,
+      "annual_actual_m3": 653942.3,
+      "annual_error_pct": 33.3384,
+      "bias_m3_h": -24.887,
+      "mae_m3_h": 25.466,
+      "source_artifact": "outputs/2019_leak_volume_estimation.csv",
+      "note": "superseded; no writer exists in the repo for this file"
+    },
+    "loss_flow_only_reproduction": {
+      "annual_pred_m3": 529997.7,
+      "annual_error_pct": 18.9534,
+      "bias_m3_h": -14.813,
+      "mae_m3_h": 17.128,
+      "source_artifact": "outputs/audit/loss_estimator_candidates.csv",
+      "note": "reproduces the old dashboard's 17.11 m3/h and 18.92% estimator-error claims from a documented method; the saved CSV itself does not contain them"
+    },
+    "demand_audit": {
+      "unit_scale_m3_h_per_file_unit": 0.01,
+      "scaled_demand_mean_m3_h_2019": 176.04293027016743,
+      "inflow_minus_leak_mean_m3_h_2019": 176.1738222983257,
+      "scaled_to_balance_ratio_2019": 0.999257029072477,
+      "year_correlation_5min": 0.9999996404362128,
+      "demand_leak_corr_2019": -0.004197539936370399,
+      "full_day_balance_2019": {
+        "annual_pred_m3": 655088.9,
+        "annual_actual_m3": 653942.3,
+        "annual_error_pct": 0.1753,
+        "mae_m3_h": 12.4169,
+        "bias_m3_h": 0.1309
+      },
+      "full_day_balance_2018": {
+        "annual_error_pct": 0.4578,
+        "mae_m3_h": 11.9419
+      },
+      "night_balance_2019": {
+        "annual_error_pct": 5.5177,
+        "bias_m3_h": 4.1557,
+        "mae_m3_h": 38.9069
+      },
+      "night_balance_2018": {
+        "annual_error_pct": 63.9484,
+        "bias_m3_h": 16.4261
+      },
+      "storage_2018": {
+        "abs_residual_no_storage_m3_h": 45.587750081811265,
+        "abs_residual_with_storage_m3_h": 32.403423022126105,
+        "level_sensor": "T1",
+        "tank_area_m2": 201.06192982974676,
+        "note": "2019_SCADA_Levels.csv is not distributed, so this cannot be applied to the headline year."
+      },
+      "feature_test": {
+        "flow_h2_mae_m3_h": 4.2921,
+        "flow_mae_2019_m3_h": 17.1276,
+        "flow_demand_h2_mae_m3_h": 4.2943,
+        "flow_demand_mae_2019_m3_h": 17.1392,
+        "demand_only_h2_mae_m3_h": 9.3653,
+        "demand_only_annual_error_pct": 69.297,
+        "constant_h2_mae_m3_h": 7.786,
+        "delta_h2_mae_m3_h": 0.002200000000000202,
+        "delta_mae_2019_m3_h": 0.011599999999997834
+      },
+      "headline_uses_demand": false,
+      "loss_ratio_denominator_uses_demand": false,
+      "verdict": "SCADA demands are not used as a loss-model feature and not used as a loss-ratio denominator. The flow-only model stays the deployable headline. The full-day demand balance is reported only as a conditional/oracle upper bound because it uses demand truth and the demand file is nearly identical across years.",
+      "caveats": [
+        "The full-day balance (inflow - demand) is an accounting identity plus flow-sensor noise, not an independent validation of the loss model.",
+        "Night balance is biased high by tank refilling: +4.2 m3/h in 2019 and +16.4 m3/h in 2018 on the daily night mean.",
+        "2019 has no SCADA level file, so the storage term cannot be applied to the headline year.",
+        "2018 and 2019 demand profiles correlate at ~0.9999996, so the file behaves like a fixed simulator pattern rather than independent metering."
+      ],
+      "source_artifact": "outputs/audit/demand_audit.csv"
+    }
+  },
+  "artifacts": {
+    "metrics": "outputs/audit/metrics.csv",
+    "detection_delay": "outputs/audit/detection_delay.csv",
+    "delay_distribution": "outputs/audit/delay_distribution.csv",
+    "localization_metrics": "outputs/audit/localization_metrics.csv",
+    "localization_errors": "outputs/audit/localization_errors.csv",
+    "loss_metrics": "outputs/audit/loss_metrics.csv",
+    "loss_sensitivity": "outputs/audit/loss_sensitivity.csv",
+    "loss_comparison": "outputs/audit/loss_comparison.csv",
+    "loss_estimator_2019": "outputs/audit/loss_estimator_2019.csv",
+    "loss_estimator_metrics": "outputs/audit/loss_estimator_metrics.csv",
+    "loss_estimator_candidates": "outputs/audit/loss_estimator_candidates.csv",
+    "loss_estimator_placebo": "outputs/audit/loss_estimator_placebo.csv",
+    "loss_estimator_model": "outputs/audit/loss_estimator_model.json",
+    "detection_operating_modes": "outputs/audit/detection_operating_modes.csv",
+    "detection_threshold_sensitivity": "outputs/audit/detection_threshold_sensitivity.csv",
+    "detection_threshold_sensitivity_z": "outputs/audit/detection_threshold_sensitivity_z.csv",
+    "demand_audit": "outputs/audit/demand_audit.csv",
+    "demand_audit_json": "outputs/audit/demand_audit.json",
+    "demand_balance_daily": "outputs/audit/demand_balance_daily.csv",
+    "demand_candidates": "outputs/audit/demand_candidates.csv"
+  },
+  "unsupported_dashboard_claims": [
+    "Dual-Channel Tier-2 precision 83.3%-100%: no saved alarm set or artifact supports this range",
+    "0-1 false alarms/year: not traceable to any saved artifact; every operating mode produces >=45 alarms in 2019",
+    "Localization median 549.8 m: not reproduced by any saved report",
+    "Random baseline 965.2 m over ~226 pipes: candidate set is 905 pipes; reproduced random median is 925.8 m",
+    "Annual loss 18.92% and MAE 17.11 m3/h: the saved CSV gives 25.47 m3/h and a 33.3% annual error; the 17.11/18.92 pair is reproducible only via the documented flow-only method (17.13 / 18.95%)"
+  ],
+  "metrics_count": 187
+}

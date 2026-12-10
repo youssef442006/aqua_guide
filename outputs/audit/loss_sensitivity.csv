@@ -1,0 +1,4 @@
+﻿scenario,assumed_hourly_bias_m3_h,corrected_annual_loss_m3,corrected_loss_ratio_pct
+annual gap x 0.8,-11.319,629153.4,28.634
+annual gap x 1.0,-14.149,653942.3,29.7622
+annual gap x 1.2,-16.979,678731.2,30.8904

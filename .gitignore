@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Scratch files and EPANET / WNTR byproducts
+temp.bin
+temp.inp
+temp.rpt
+*.log
+
+# ---------------------------------------------------------------------------
+# Large / third-party data — not committed. Download BattLeDIM separately and
+# drop it into BattLeDIM-master/ (see README "Data" section). The small static
+# network files L-TOWN.inp and leakages_info.yalm stay in the repo because the
+# dashboard needs them at runtime.
+# ---------------------------------------------------------------------------
+BattLeDIM-master/*.csv
+BattLeDIM-master/*.xlsx
+
+# Regenerable synthetic-scenario output (~280 MB of parquet masks).
+# The generator code in augmentation/ is committed; the outputs are not.
+augmentation/outputs/
+
+# Local review copies (duplicates of the tracked tree).
+review_bundle/
+review_bundle.zip
+
+# Menofia Excel exports: timestamps are synthetic and provenance is pending,
+# so they are kept local until verified (see LIMITATIONS.md §8).
+raw_data_menofia/

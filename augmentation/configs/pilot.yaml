@@ -1,0 +1,70 @@
+# Phase-1 configuration (~100 scenarios). Everything stochastic is driven by master_seed.
+paths:
+  battledim_dir: data/raw/BattLeDIM   # READ-ONLY source data (relative to project root or absolute)
+  output_dir: outputs/pilot
+  log_dir: logs
+run:
+  run_name: pilot
+  master_seed: 20261201
+  n_scenarios: 100
+  n_workers: 4
+  reference_start: "2018-01-01 00:00"      # a Monday; the INP demand patterns are one-week (2016 x 5 min)
+  warmup_hours: 24                          # simulated but discarded (tank/pump state spin-up)
+  record_hours: 168                         # 7 days recorded at 5-minute resolution -> 2016 rows (+1 end point dropped)
+  report_step_s: 300
+hydraulics:                                  # solver numerics (not model parameters); INP default 0.01 is too loose -- see README
+  accuracy: 0.00001
+  trials: 500
+scenario_mix:                               # probabilities, must sum to 1
+  normal: 0.25
+  single_leak: 0.45
+  multi_leak: 0.30
+  multi_leak_count: {min: 2, max: 4}
+leaks:
+  diameter_m: {min: 0.006, max: 0.025, log_uniform: true}   # real BattLeDIM leaks: 0.0088 - 0.0229 m (verified in 02_verify_dataset.py)
+  discharge_coeff: {min: 0.60, max: 0.90}                    # sharp-edged orifice ~0.6; BattLeDIM-implied Cd = 0.744 (0.73-0.75)
+  split_fraction: 0.5                                        # leak node at pipe mid-point
+  types: {abrupt: 0.5, gradual: 0.5}
+  onset_hours: {min: 6, max: 144}                            # spans early, mid, and late week within the 168h window
+  gradual_growth_hours: {min: 4, max: 60}
+  gradual_shape: quadratic_area                              # area fraction = (t/T)^2 (diameter grows linearly)
+  persistent_probability: 0.35                               # 35% persist to window end; 65% repaired inside window
+  min_duration_hours: 6                                      # minimum active duration before repair
+  min_post_repair_hours: 6                                   # observe return to normal after repair
+  duration_buckets:                                          # for repaired leaks (capped to fit remaining window)
+    short: {prob: 0.30, min: 6, max: 24}
+    medium: {prob: 0.40, min: 24, max: 60}
+    long: {prob: 0.30, min: 60, max: 108}
+  area_c_first_leak_prob: 0.12                               # ensure PRV-3 zone (P_n215) gets adequate leak coverage
+  min_separation_hops: 4                                     # multi-leak: leak pipes at least this many graph hops apart
+exclusions:
+  reserve_real_leak_pipes: true                              # real BattLeDIM leak pipes are never used synthetically (kept for real-data testing)
+  extra_excluded_pipes: []
+  min_pipe_length_m: 5.0
+operating_conditions:
+  # Four seasonal/load regimes spanning real 2018-2019 weekly demand (~152-200 m3/h net consumer demand + peaks)
+  regimes:
+    winter_low:       {prob: 0.25, demand_scale: {min: 0.82, max: 0.94}, pattern_amplitude_scale: {min: 0.85, max: 1.05}}
+    shoulder_nominal: {prob: 0.30, demand_scale: {min: 0.94, max: 1.08}, pattern_amplitude_scale: {min: 0.92, max: 1.12}}
+    summer_high:      {prob: 0.25, demand_scale: {min: 1.08, max: 1.22}, pattern_amplitude_scale: {min: 1.00, max: 1.22}}
+    peak_stress:      {prob: 0.20, demand_scale: {min: 1.20, max: 1.34}, pattern_amplitude_scale: {min: 1.05, max: 1.30}}
+  commercial_demand_scale: {min: 0.80, max: 1.25}            # shifts commercial (incl. n215) vs residential demand mix
+  roughness_scale: {min: 0.93, max: 1.07}                    # network Hazen-Williams C-factor variation across regimes
+  node_demand_sigma: 0.12                                    # lognormal per-junction multiplicative noise
+  pattern_noise_sigma: 0.06                                  # smooth AR(1) noise on residential/commercial patterns
+  pattern_noise_corr_steps: 24                               # ~2 h correlation
+  pattern_shift_steps: {min: -24, max: 24}                   # +/-2 h time shift of the weekly demand pattern
+  reservoir_head_offset_m: {min: -2.0, max: 2.0}             # independent R1/R2 boundary head offsets
+  tank_init_level_m: {min: 2.5, max: 3.8}                    # control band of the INP is 2.4-3.9 m
+splits:
+  ratios: {train: 0.70, val: 0.15, test: 0.15}
+  seed: 20261202
+validation:
+  paired_baseline: true                                      # also simulate same operating conditions w/o leaks -> sensitivity metrics
+  min_junction_pressure_m: 5.0                               # reject if any junction (checked hourly) below
+  max_junction_pressure_m: 120.0
+  max_mass_balance_rel_err: 0.005                            # with accuracy 1e-5 the baseline shows ~0.0 %
+  max_leak_fraction_of_demand: 0.60                          # total leak flow / reservoir supply
+  leak_flow_rel_tol: 0.01                                    # EPANET emitter flow vs analytic C*sqrt(p)
+  tank_level_bounds_m: [0.0, 4.0]
+  check_every_steps: 12

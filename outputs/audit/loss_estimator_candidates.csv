@@ -1,0 +1,5 @@
+﻿candidate,family,selectable,n_features,features,h2_mae_m3_h,h2_bias_m3_h,solver_converged,solver_iterations,bias_2019_m3_h,mae_2019_m3_h,annual_pred_m3,annual_error_pct,cv_mae_mean_m3_h,cv_min6m_mae_m3_h,selected
+flow,physical,True,3,p227 + p235 + PUMP_1,4.2921,1.3591,True,29,-14.8131,17.1276,529997.7,18.9534,5.1586,3.6025,True
+flow+pressure_mean,physical,True,4,p227 + p235 + PUMP_1 + pressure_mean,4.4081,1.0927,True,30,-14.7897,17.1066,530203.0,18.922,5.3209,3.6641,False
+flow+season,calendar,False,5,p227 + p235 + PUMP_1 + sin_doy + cos_doy,3.5456,-1.0772,True,56,-8.6775,13.2317,583745.6,10.7344,9.7265,3.2912,False
+flow+pressure_mean+season,calendar,False,6,p227 + p235 + PUMP_1 + pressure_mean + sin_doy + cos_doy,3.6007,-1.0553,True,91,-7.8046,12.6039,591392.0,9.5651,9.8769,3.3523,False

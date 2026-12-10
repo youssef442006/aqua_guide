@@ -1,0 +1,191 @@
+﻿method,pipe,type,error_m,exact_top1
+Unified ensemble @6h,p523,abrupt,112.7,0.0
+Unified ensemble @6h,p827,abrupt,488.9,0.0
+Unified ensemble @6h,p280,abrupt,814.4,0.0
+Unified ensemble @6h,p653,incipient,396.8,0.0
+Unified ensemble @6h,p710,abrupt,345.3,0.0
+Unified ensemble @6h,p514,abrupt,153.2,0.0
+Unified ensemble @6h,p331,abrupt,110.9,0.0
+Unified ensemble @6h,p193,incipient,1378.9,0.0
+Unified ensemble @6h,p277,incipient,1688.1,0.0
+Unified ensemble @6h,p142,abrupt,159.5,0.0
+Unified ensemble @6h,p680,abrupt,132.1,0.0
+Unified ensemble @6h,p586,incipient,835.1,0.0
+Unified ensemble @6h,p721,incipient,215.3,0.0
+Unified ensemble @6h,p800,incipient,1142.2,0.0
+Unified ensemble @6h,p123,incipient,230.5,0.0
+Unified ensemble @6h,p455,incipient,475.1,0.0
+Unified ensemble @6h,p762,incipient,915.0,0.0
+Unified ensemble @6h,p426,abrupt,294.7,0.0
+Unified ensemble @6h,p879,incipient,1486.0,0.0
+Legacy V2 Top-1,p523,abrupt,291.1,0.0
+Legacy V2 Top-1,p827,abrupt,1454.6,0.0
+Legacy V2 Top-1,p280,abrupt,1542.5,0.0
+Legacy V2 Top-1,p653,incipient,717.6,0.0
+Legacy V2 Top-1,p710,abrupt,533.5,0.0
+Legacy V2 Top-1,p514,abrupt,76.0,0.0
+Legacy V2 Top-1,p331,abrupt,341.2,0.0
+Legacy V2 Top-1,p193,incipient,818.6,0.0
+Legacy V2 Top-1,p277,incipient,2000.5,0.0
+Legacy V2 Top-1,p142,abrupt,366.2,0.0
+Legacy V2 Top-1,p680,abrupt,561.8,0.0
+Legacy V2 Top-1,p586,incipient,586.7,0.0
+Legacy V2 Top-1,p721,incipient,457.2,0.0
+Legacy V2 Top-1,p800,incipient,1210.0,0.0
+Legacy V2 Top-1,p123,incipient,272.0,0.0
+Legacy V2 Top-1,p455,incipient,832.9,0.0
+Legacy V2 Top-1,p762,incipient,907.3,0.0
+Legacy V2 Top-1,p426,abrupt,413.7,0.0
+Legacy V2 Top-1,p879,incipient,1604.5,0.0
+Top-1 pressure-drop centroid @6h,p523,abrupt,96.97994238501066,
+Top-1 pressure-drop centroid @6h,p827,abrupt,254.13415325374893,
+Top-1 pressure-drop centroid @6h,p280,abrupt,494.02753478424677,
+Top-1 pressure-drop centroid @6h,p653,incipient,941.8727459296186,
+Top-1 pressure-drop centroid @6h,p710,abrupt,1248.481266949969,
+Top-1 pressure-drop centroid @6h,p514,abrupt,79.75762346008055,
+Top-1 pressure-drop centroid @6h,p331,abrupt,176.46279112039448,
+Top-1 pressure-drop centroid @6h,p193,incipient,2206.5623466435295,
+Top-1 pressure-drop centroid @6h,p277,incipient,307.7572296876226,
+Top-1 pressure-drop centroid @6h,p142,abrupt,193.05970715040453,
+Top-1 pressure-drop centroid @6h,p680,abrupt,1216.667195189383,
+Top-1 pressure-drop centroid @6h,p586,incipient,807.0790017402261,
+Top-1 pressure-drop centroid @6h,p721,incipient,1678.4811182286205,
+Top-1 pressure-drop centroid @6h,p800,incipient,1884.0443774298424,
+Top-1 pressure-drop centroid @6h,p123,incipient,868.5371184065766,
+Top-1 pressure-drop centroid @6h,p455,incipient,900.5642366039192,
+Top-1 pressure-drop centroid @6h,p762,incipient,1531.7202219889896,
+Top-1 pressure-drop centroid @6h,p426,abrupt,618.4205754379458,
+Top-1 pressure-drop centroid @6h,p879,incipient,2194.8215502689504,
+Top-3 pressure-drop centroid @6h,p523,abrupt,108.75081850266689,
+Top-3 pressure-drop centroid @6h,p827,abrupt,302.23415644992855,
+Top-3 pressure-drop centroid @6h,p280,abrupt,219.64307666074984,
+Top-3 pressure-drop centroid @6h,p653,incipient,934.0858477276059,
+Top-3 pressure-drop centroid @6h,p710,abrupt,1121.5389834174289,
+Top-3 pressure-drop centroid @6h,p514,abrupt,115.85691714351812,
+Top-3 pressure-drop centroid @6h,p331,abrupt,460.919721562226,
+Top-3 pressure-drop centroid @6h,p193,incipient,2092.546681874744,
+Top-3 pressure-drop centroid @6h,p277,incipient,573.9316698440678,
+Top-3 pressure-drop centroid @6h,p142,abrupt,127.20250724730236,
+Top-3 pressure-drop centroid @6h,p680,abrupt,1132.2301722927189,
+Top-3 pressure-drop centroid @6h,p586,incipient,895.3136381458736,
+Top-3 pressure-drop centroid @6h,p721,incipient,1206.8797796176718,
+Top-3 pressure-drop centroid @6h,p800,incipient,1748.4616009295146,
+Top-3 pressure-drop centroid @6h,p123,incipient,656.9094744521498,
+Top-3 pressure-drop centroid @6h,p455,incipient,1057.6887934784977,
+Top-3 pressure-drop centroid @6h,p762,incipient,1425.4148413882886,
+Top-3 pressure-drop centroid @6h,p426,abrupt,503.49828512617603,
+Top-3 pressure-drop centroid @6h,p879,incipient,2062.2529164302327,
+Top-5 pressure-drop centroid @6h,p523,abrupt,156.26690308571418,
+Top-5 pressure-drop centroid @6h,p827,abrupt,259.7241098743047,
+Top-5 pressure-drop centroid @6h,p280,abrupt,234.44072305169163,
+Top-5 pressure-drop centroid @6h,p653,incipient,803.2301650990205,
+Top-5 pressure-drop centroid @6h,p710,abrupt,772.1379082132929,
+Top-5 pressure-drop centroid @6h,p514,abrupt,185.07772293012476,
+Top-5 pressure-drop centroid @6h,p331,abrupt,326.8977658228946,
+Top-5 pressure-drop centroid @6h,p193,incipient,1866.0930230631593,
+Top-5 pressure-drop centroid @6h,p277,incipient,665.2908869434482,
+Top-5 pressure-drop centroid @6h,p142,abrupt,51.28929907885274,
+Top-5 pressure-drop centroid @6h,p680,abrupt,751.4191215626602,
+Top-5 pressure-drop centroid @6h,p586,incipient,756.6603413024895,
+Top-5 pressure-drop centroid @6h,p721,incipient,850.2999008144128,
+Top-5 pressure-drop centroid @6h,p800,incipient,1547.7198549882992,
+Top-5 pressure-drop centroid @6h,p123,incipient,686.9274822897976,
+Top-5 pressure-drop centroid @6h,p455,incipient,928.7236982009234,
+Top-5 pressure-drop centroid @6h,p762,incipient,1192.199281370359,
+Top-5 pressure-drop centroid @6h,p426,abrupt,139.8942562259079,
+Top-5 pressure-drop centroid @6h,p879,incipient,1856.7910307638283,
+Top-10 pressure-drop centroid @6h,p523,abrupt,148.96665205676067,
+Top-10 pressure-drop centroid @6h,p827,abrupt,395.97116880525545,
+Top-10 pressure-drop centroid @6h,p280,abrupt,352.9215757431103,
+Top-10 pressure-drop centroid @6h,p653,incipient,649.1925039038883,
+Top-10 pressure-drop centroid @6h,p710,abrupt,757.2264196559705,
+Top-10 pressure-drop centroid @6h,p514,abrupt,115.27933780604405,
+Top-10 pressure-drop centroid @6h,p331,abrupt,215.20631984214586,
+Top-10 pressure-drop centroid @6h,p193,incipient,1776.7057250780165,
+Top-10 pressure-drop centroid @6h,p277,incipient,1109.6873008757916,
+Top-10 pressure-drop centroid @6h,p142,abrupt,377.90232104341464,
+Top-10 pressure-drop centroid @6h,p680,abrupt,755.1724748857044,
+Top-10 pressure-drop centroid @6h,p586,incipient,572.0485705995601,
+Top-10 pressure-drop centroid @6h,p721,incipient,858.6386104322355,
+Top-10 pressure-drop centroid @6h,p800,incipient,1503.723983332713,
+Top-10 pressure-drop centroid @6h,p123,incipient,502.89945163024385,
+Top-10 pressure-drop centroid @6h,p455,incipient,781.250008416,
+Top-10 pressure-drop centroid @6h,p762,incipient,1094.0510596516963,
+Top-10 pressure-drop centroid @6h,p426,abrupt,298.74976301245835,
+Top-10 pressure-drop centroid @6h,p879,incipient,1801.0012406020157,
+Top-1 pressure-drop centroid @24h,p523,abrupt,96.97994238501066,
+Top-1 pressure-drop centroid @24h,p827,abrupt,2081.4682550365737,
+Top-1 pressure-drop centroid @24h,p280,abrupt,357.5299541646824,
+Top-1 pressure-drop centroid @24h,p653,incipient,440.17673510193595,
+Top-1 pressure-drop centroid @24h,p710,abrupt,553.7082366418258,
+Top-1 pressure-drop centroid @24h,p514,abrupt,597.8698339312663,
+Top-1 pressure-drop centroid @24h,p331,abrupt,176.46279112039448,
+Top-1 pressure-drop centroid @24h,p193,incipient,2473.242432703474,
+Top-1 pressure-drop centroid @24h,p277,incipient,1604.531440989861,
+Top-1 pressure-drop centroid @24h,p142,abrupt,193.05970715040453,
+Top-1 pressure-drop centroid @24h,p680,abrupt,1689.526112568255,
+Top-1 pressure-drop centroid @24h,p586,incipient,807.0790017402261,
+Top-1 pressure-drop centroid @24h,p721,incipient,1470.0808490011698,
+Top-1 pressure-drop centroid @24h,p800,incipient,1884.0443774298424,
+Top-1 pressure-drop centroid @24h,p123,incipient,426.32544992059763,
+Top-1 pressure-drop centroid @24h,p455,incipient,900.5642366039192,
+Top-1 pressure-drop centroid @24h,p762,incipient,2002.5550831999603,
+Top-1 pressure-drop centroid @24h,p426,abrupt,618.4205754379458,
+Top-1 pressure-drop centroid @24h,p879,incipient,2194.8215502689504,
+Top-3 pressure-drop centroid @24h,p523,abrupt,108.75081850266689,
+Top-3 pressure-drop centroid @24h,p827,abrupt,1954.4931765869635,
+Top-3 pressure-drop centroid @24h,p280,abrupt,516.684535790457,
+Top-3 pressure-drop centroid @24h,p653,incipient,457.77652727613713,
+Top-3 pressure-drop centroid @24h,p710,abrupt,568.4108395342229,
+Top-3 pressure-drop centroid @24h,p514,abrupt,720.6586060854336,
+Top-3 pressure-drop centroid @24h,p331,abrupt,292.1587344236006,
+Top-3 pressure-drop centroid @24h,p193,incipient,2675.1810412801974,
+Top-3 pressure-drop centroid @24h,p277,incipient,2017.8055388589853,
+Top-3 pressure-drop centroid @24h,p142,abrupt,490.503932349171,
+Top-3 pressure-drop centroid @24h,p680,abrupt,1689.526112568255,
+Top-3 pressure-drop centroid @24h,p586,incipient,895.3136381458736,
+Top-3 pressure-drop centroid @24h,p721,incipient,1678.4811182286205,
+Top-3 pressure-drop centroid @24h,p800,incipient,1748.4616009295146,
+Top-3 pressure-drop centroid @24h,p123,incipient,446.18961849195915,
+Top-3 pressure-drop centroid @24h,p455,incipient,1057.6887934784977,
+Top-3 pressure-drop centroid @24h,p762,incipient,2002.5550831999603,
+Top-3 pressure-drop centroid @24h,p426,abrupt,503.49828512617603,
+Top-3 pressure-drop centroid @24h,p879,incipient,2062.2529164302327,
+Top-5 pressure-drop centroid @24h,p523,abrupt,148.96665205676067,
+Top-5 pressure-drop centroid @24h,p827,abrupt,1223.587773281917,
+Top-5 pressure-drop centroid @24h,p280,abrupt,503.69270207637516,
+Top-5 pressure-drop centroid @24h,p653,incipient,312.88421984018294,
+Top-5 pressure-drop centroid @24h,p710,abrupt,635.5066015786147,
+Top-5 pressure-drop centroid @24h,p514,abrupt,597.0611560175389,
+Top-5 pressure-drop centroid @24h,p331,abrupt,129.0914615689202,
+Top-5 pressure-drop centroid @24h,p193,incipient,1840.1098448869839,
+Top-5 pressure-drop centroid @24h,p277,incipient,1766.5354559136367,
+Top-5 pressure-drop centroid @24h,p142,abrupt,455.93610256811223,
+Top-5 pressure-drop centroid @24h,p680,abrupt,879.2021668677801,
+Top-5 pressure-drop centroid @24h,p586,incipient,756.6603413024895,
+Top-5 pressure-drop centroid @24h,p721,incipient,850.2999008144128,
+Top-5 pressure-drop centroid @24h,p800,incipient,1547.7198549882992,
+Top-5 pressure-drop centroid @24h,p123,incipient,268.97065118707644,
+Top-5 pressure-drop centroid @24h,p455,incipient,928.7236982009234,
+Top-5 pressure-drop centroid @24h,p762,incipient,1170.9807715436662,
+Top-5 pressure-drop centroid @24h,p426,abrupt,278.9996650983653,
+Top-5 pressure-drop centroid @24h,p879,incipient,1856.7910307638283,
+Top-10 pressure-drop centroid @24h,p523,abrupt,310.2323794351583,
+Top-10 pressure-drop centroid @24h,p827,abrupt,1117.1095428045542,
+Top-10 pressure-drop centroid @24h,p280,abrupt,695.2464323533057,
+Top-10 pressure-drop centroid @24h,p653,incipient,307.36099752571084,
+Top-10 pressure-drop centroid @24h,p710,abrupt,413.02330603127,
+Top-10 pressure-drop centroid @24h,p514,abrupt,493.700747619446,
+Top-10 pressure-drop centroid @24h,p331,abrupt,323.49375457649876,
+Top-10 pressure-drop centroid @24h,p193,incipient,1450.839757123439,
+Top-10 pressure-drop centroid @24h,p277,incipient,1600.7130543604621,
+Top-10 pressure-drop centroid @24h,p142,abrupt,353.8166486331587,
+Top-10 pressure-drop centroid @24h,p680,abrupt,436.2370700089575,
+Top-10 pressure-drop centroid @24h,p586,incipient,572.0485705995601,
+Top-10 pressure-drop centroid @24h,p721,incipient,659.616031055189,
+Top-10 pressure-drop centroid @24h,p800,incipient,1503.723983332713,
+Top-10 pressure-drop centroid @24h,p123,incipient,125.27120109985361,
+Top-10 pressure-drop centroid @24h,p455,incipient,951.3525842846068,
+Top-10 pressure-drop centroid @24h,p762,incipient,1183.642575621965,
+Top-10 pressure-drop centroid @24h,p426,abrupt,298.74976301245835,
+Top-10 pressure-drop centroid @24h,p879,incipient,1801.0012406020157,
